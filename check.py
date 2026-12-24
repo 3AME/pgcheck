@@ -43,7 +43,13 @@ def build_report(long_queries):
     #   - empty list: return 0 and a text containing "SAFE"
     #   - otherwise: return 1, first line contains "NOT SAFE", then one line per query
     #     hint: for pid, db, seconds, sql in long_queries:
-    raise NotImplementedError("TODO 3")
+    if not long_queries:
+        return 0, "SAFE: no long-running queries found."
+    else:
+        lines = ["NOT SAFE: long-running queries found:"]
+        for pid, db, seconds, sql in long_queries:
+            lines.append(f"pid={pid}, db={db}, seconds={seconds}, sql={sql}")
+        return 1, "\n".join(lines)
 
 
 def main():
