@@ -62,9 +62,13 @@ def main():
     # TODO 4: handle failures
     #   use try / except psycopg.OperationalError
     #   print a readable message (include "CHECK FAILED" and the reason), return 2
-    with psycopg.connect(DSN, connect_timeout=5) as conn:
+    try:
+        with psycopg.connect(DSN, connect_timeout=5) as conn:
         # print(conn.execute("SELECT 1").fetchone())
-        print(find_long_queries(conn, minutes=0))
+            print(find_long_queries(conn, minutes=0))
+    except psycopg.OperationalError as e:
+        print(f"CHECK FAILED: {e}")
+        return 2
 
 
 if __name__ == "__main__":
