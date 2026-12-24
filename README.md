@@ -30,6 +30,4 @@ python3 check.py
 
 ## How I used AI
 
-## How I used AI
-
 Claude generated the project skeleton, the initial tests and hints for each step. VS Code suggested the SQL query. I filled in the logic, ran each step against a real PostgreSQL database and checked the results with tests.

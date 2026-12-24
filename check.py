@@ -3,7 +3,6 @@
 Exit codes: 0 = SAFE, 1 = NOT SAFE, 2 = check could not run (e.g. cannot connect)
 
 Run: python3 check.py
-Work through TODO 1 -> 4 in order.
 """
 import os
 import sys
@@ -43,7 +42,6 @@ def build_report(long_queries):
 def main():
     try:
         with psycopg.connect(DSN, connect_timeout=5) as conn:
-        # print(conn.execute("SELECT 1").fetchone())
             code, text = build_report(find_long_queries(conn))
     except psycopg.OperationalError as e:
         print(f"CHECK FAILED: {e}")
