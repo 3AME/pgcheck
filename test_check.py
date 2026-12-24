@@ -1,7 +1,3 @@
-"""Run: pytest -v
-These tests need no real database. All failing at the start is expected;
-they turn green as you finish the TODOs.
-"""
 import psycopg
 
 import check
@@ -31,7 +27,7 @@ def test_connection_failure(monkeypatch, capsys):
     assert "CHECK FAILED" in capsys.readouterr().out
 
 
-# TODO 5: add your own test: with two long queries, both pids appear in the output
+
 def test_two_long_queries():
     long_queries = [
         (111, "db1", 600, "SELECT pg_sleep(900)"),
