@@ -32,3 +32,13 @@ def test_connection_failure(monkeypatch, capsys):
 
 
 # TODO 5: add your own test: with two long queries, both pids appear in the output
+def test_two_long_queries():
+    long_queries = [
+        (111, "db1", 600, "SELECT pg_sleep(900)"),
+        (222, "db2", 1200, "SELECT pg_sleep(1800)"),
+    ]
+    code, text = check.build_report(long_queries)
+    assert code == 1
+    assert "NOT SAFE" in text
+    assert "111" in text
+    assert "222" in text    
