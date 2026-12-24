@@ -26,7 +26,15 @@ def find_long_queries(conn, minutes=5):
     #   - seconds: EXTRACT(EPOCH FROM now() - a.query_start)::int
     # Run it with: conn.execute(sql, (minutes,)).fetchall()
     # Note: pass parameters with %s, do not build SQL with f-strings
-    raise NotImplementedError("TODO 2")
+    sql = """
+    SELECT a.pid, d.datname, EXTRACT(EPOCH FROM now() - a.query_start)::int AS seconds, a.query
+    FROM pg_stat_activity a
+    JOIN pg_database d ON a.datid = d.oid
+    WHERE a.state = 'active'
+      AND a.pid <> pg_backend_pid()
+      AND now() - a.query_start > make_interval(mins => %s)
+    """
+    return conn.execute(sql, (minutes,)).fetchall()
 
 
 def build_report(long_queries):
@@ -49,7 +57,8 @@ def main():
     #   use try / except psycopg.OperationalError
     #   print a readable message (include "CHECK FAILED" and the reason), return 2
     with psycopg.connect(DSN, connect_timeout=5) as conn:
-        print(conn.execute("SELECT 1").fetchone())
+        # print(conn.execute("SELECT 1").fetchone())
+        print(find_long_queries(conn, minutes=0))
 
 
 if __name__ == "__main__":
